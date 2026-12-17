@@ -109,8 +109,12 @@ class HttpClientsServiceProvider extends ServiceProvider
         });
 
         $this->app->bind(PsSapClient::class, function () {
+            $timeout = config('http_clients.ps_sap.timeout');
+
             return new PsSapClient(
                 config('http_clients.ps_sap.base_url'),
+                null,
+                is_numeric($timeout) && (int) $timeout > 0 ? (int) $timeout : null,
             );
         });
         $this->app->bind(EpamarketClient::class, function () {
