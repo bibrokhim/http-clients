@@ -58,6 +58,7 @@ return [
     ],
     'ps_sap' => [
         'base_url' => env('PS_SAP_BASE_URL', 'https://ps-sap.fake.uz/api'),
+        'timeout' => env('PS_SAP_TIMEOUT'),
     ],
     'epamarket' => [
         'base_url' => env('EPAMARKET_BASE_URL', 'https://epamarket.fake.uz/api'),
