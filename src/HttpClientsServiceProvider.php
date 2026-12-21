@@ -20,6 +20,7 @@ use Bibrokhim\HttpClients\Clients\Products\ProductsCacheClient;
 use Bibrokhim\HttpClients\Clients\PollwonProducts\PollwonProductsCacheClient;
 use Bibrokhim\HttpClients\Clients\Products\ProductsClient;
 use Bibrokhim\HttpClients\Clients\Products\ProductsClientInterface;
+use Bibrokhim\HttpClients\Clients\EpaAgent\EpaAgentClient;
 use Bibrokhim\HttpClients\Clients\Epamarket\EpamarketClient;
 use Bibrokhim\HttpClients\Clients\PsSap\PsSapClient;
 use Bibrokhim\HttpClients\Clients\Rating\RatingClient;
@@ -128,6 +129,15 @@ class HttpClientsServiceProvider extends ServiceProvider
 
             return new CallServiceClient(
                 config('http_clients.call_service.base_url'),
+                null,
+                is_numeric($timeout) && (int) $timeout > 0 ? (int) $timeout : null,
+            );
+        });
+        $this->app->bind(EpaAgentClient::class, function () {
+            $timeout = config('http_clients.epa_agent.timeout');
+
+            return new EpaAgentClient(
+                config('http_clients.epa_agent.base_url'),
                 null,
                 is_numeric($timeout) && (int) $timeout > 0 ? (int) $timeout : null,
             );
