@@ -55,6 +55,10 @@ return [
         'base_url' => env('CALL_SERVICE_BASE_URL', 'https://call-service.fake.uz/api'),
         'timeout' => env('CALL_SERVICE_TIMEOUT'),
     ],
+    'epa_agent' => [
+        'base_url' => env('EPA_AGENT_BASE_URL', 'https://epa-agent.fake.uz/api'),
+        'timeout' => env('EPA_AGENT_TIMEOUT'),
+    ],
 
     'cache' => env('HTTP_CLIENT_CACHE', false),
 ];
